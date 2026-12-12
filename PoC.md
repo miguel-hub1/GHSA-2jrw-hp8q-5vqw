@@ -110,10 +110,3 @@ For the CSRF part: drop `@csrf_exempt`, wrap the view in `admin_site.admin_view(
 add `headers: {'X-CSRFToken': …}` to the Dropzone configuration in
 `filer/static/filer/js/addons/dropzone.init.js` (it currently sends no token, so the
 decorator cannot simply be removed without the JS change).
-
-
-## Related low-severity finding
-
-`BaseImage.matches_file_type()` unpacked `mime_type.split('/')` into two names and
-`File.mime_subtype` indexed `[1]`; a `Content-Type: bogus` (no slash) on an upload was
-enough to raise `ValueError` and return an unhandled 500. `str.partition()` fixes it.
