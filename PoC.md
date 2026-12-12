@@ -133,12 +133,3 @@ Two differences argue for at least the same treatment here:
 `BaseImage.matches_file_type()` unpacked `mime_type.split('/')` into two names and
 `File.mime_subtype` indexed `[1]`; a `Content-Type: bogus` (no slash) on an upload was
 enough to raise `ValueError` and return an unhandled 500. `str.partition()` fixes it.
-
-## Credit
-
-Reported by <tu nombre / handle>.
-
-## Disclosure
-
-Reported privately; happy to hold publication until a fix is released. Patches and
-regression tests for all of the above are available on request.
