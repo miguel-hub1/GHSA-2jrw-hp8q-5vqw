@@ -39,7 +39,7 @@ Reproduced on `master` at 29cd5378 (3.5). The validation framework was introduce
 
 An authenticated user holding `filer.add_file` can store an arbitrary HTML or an
 unsanitized SVG document in media and have it served with a renderable content type.
-Any visitor opening the file executes attacker JavaScript in the site's origin —
+Any visitor opening the file executes attacker JavaScript in the site's origin —      
 session cookies, admin CSRF tokens, and any same-origin data are exposed.
 
 `ajax_upload()` is additionally decorated `@csrf_exempt` and is not wrapped in
@@ -47,9 +47,6 @@ session cookies, admin CSRF tokens, and any same-origin data are exposed.
 the browser of a logged-in victim who holds the permission. This lowers the bar from
 "malicious editor" to "external attacker with a victim to phish", and is the reason the
 two issues are reported together.
-
-Suggested severity: CVSS 3.1 `AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N` (6.4, Medium) —
-adjust to taste; the scope change reflects the XSS crossing into visitors' browsers.
 
 ## Steps to reproduce
 
@@ -114,19 +111,6 @@ add `headers: {'X-CSRFToken': …}` to the Dropzone configuration in
 `filer/static/filer/js/addons/dropzone.init.js` (it currently sends no token, so the
 decorator cannot simply be removed without the JS change).
 
-## Precedent in this project
-
-This report follows the same shape as CVE-2026-69131 / GHSA-vf85-8ff2-3r9w
-(`delete_files_or_folders` omitting the per-folder edit-permission check), which this
-project accepted, fixed in 3.5.0 and published with a CVE at CVSS 4.3
-(`AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N`).
-
-Two differences argue for at least the same treatment here:
-
-- that issue only manifests when the optional per-folder permission system is switched
-  on (`FILER_ENABLE_PERMISSIONS`, off by default); this one applies to a stock install;
-- that issue is scored `S:U / C:N`; stored XSS crosses into visitors' browsers and
-  exposes session material, which is `S:C / C:L`.
 
 ## Related low-severity finding
 
